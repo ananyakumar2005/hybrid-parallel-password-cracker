@@ -1,9 +1,5 @@
 # Hybrid Parallel Distributed Password Cracking System
 
-**Course:** UCS645 - Parallel and Distributed Computing  
-**Team:** VibeCoders  
-**Submitted To:** Dr. Saif Nalband
-
 ## Project Overview
 
 This project implements a **high-performance, hybrid parallel password cracking system** that combines:
@@ -342,62 +338,6 @@ CUDA_VISIBLE_DEVICES=0     # GPU selection
 MPI_BUFFER_SIZE=131072     # MPI buffer size
 ```
 
-## Troubleshooting
-
-### Build Issues
-
-**CMake not finding MPI:**
-```bash
-cmake .. -DMPI_CXX_COMPILER=mpicxx -DCMAKE_CXX_COMPILER=mpicxx
-```
-
-**CUDA not found:**
-```bash
-cmake .. -DCUDA_TOOLKIT_ROOT_DIR=/usr/local/cuda
-```
-
-**OpenMP missing:**
-```bash
-sudo apt-get install libomp-dev
-```
-
-### Runtime Issues
-
-**MPI: Unknown error**
-```bash
-# Check MPI installation
-mpirun --version
-mpicc --show
-```
-
-**CUDA: out of memory**
-- Reduce batch size or number of GPU threads
-- Check GPU memory: `nvidia-smi`
-
-**Poor performance:**
-- Enable CPU affinity: `-bind-to socket`
-- Check network latency: `mpirun -np 2 mpiexec.hydra -info all`
-
-## Performance Optimization Tips
-
-1. **Network Optimization**
-   - Use dedicated high-speed interconnect (InfiniBand)
-   - Reduce MPI communication overhead with larger work batches
-
-2. **GPU Optimization**
-   - Ensure compute capability >= 3.5
-   - Use CUDA streams for overlapped computation/communication
-   - Optimize kernel launch parameters
-
-3. **CPU Optimization**
-   - Increase OpenMP threads to match physical cores
-   - Use NUMA-aware thread binding
-   - Profile with: `perf stat -p <pid>`
-
-4. **Load Balancing**
-   - Current: Static distribution (equal chunks)
-   - Better: Work-stealing or dynamic scheduling
-   - Implement: MPI_Send work requests from fast workers
 
 ## Advanced Usage
 
@@ -425,22 +365,7 @@ Currently supported:
 
 To add more: extend `HashAlgorithm` enum and implement in `hash_utils.cpp`.
 
-## Academic Considerations
-
-### Scope
-This project is educational. Production password cracking would require:
-- Cryptographically secure hash implementations (OpenSSL)
-- More sophisticated attack strategies (hybrid attacks, rules)
-- Better dictionary sources and preprocessing
-- Rainbow tables and precomputation
-
-### Ethical Use
-Password cracking techniques should only be used on:
-- Your own passwords for recovery
-- Systems with explicit permission for security testing
-- Authorized penetration testing engagements
-
-Unauthorized password cracking is illegal in most jurisdictions.
+---
 
 ## References
 
@@ -451,9 +376,4 @@ Unauthorized password cracking is illegal in most jurisdictions.
 
 ## License
 
-This project is submitted as coursework for UCS645. 
-Academic use only. Unauthorized reproduction or distribution is prohibited.
-
----
-
-**For questions or support, please contact the development team.**
+[GNU General Public License](LICENSE.md)
